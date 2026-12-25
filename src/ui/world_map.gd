@@ -332,15 +332,19 @@ func draw_world_atlas(ci: CanvasItem, rect: Rect2, menu: Node, fonts: Dictionary
 		ci.draw_line(pos, tag_anchor, stem_col, (1.6 if is_sel else 1.0) * scale_k, true)
 
 		# Pin beacon rings
+		var pin_inst: bool = MapStore.is_installed(m)
 		if is_sel:
 			var r_pulse := (14.0 + 7.0 * (0.5 + 0.5 * sin(_pulse * 4.0))) * scale_k
-			ci.draw_arc(pos, r_pulse, 0, TAU, 36, Color(ROSE, 0.45 * a), 1.8 * scale_k, true)
-			ci.draw_arc(pos, 9.5 * scale_k, 0, TAU, 32, Color(ROSE, 0.92 * a), 2.0 * scale_k, true)
-			ci.draw_circle(pos, 5.2 * scale_k, Color(AMBER if is_here else PAPER, a), true, -1.0, true)
+			ci.draw_arc(pos, r_pulse, 0, TAU, 36, Color(ROSE if pin_inst else CYAN, 0.45 * a), 1.8 * scale_k, true)
+			ci.draw_arc(pos, 9.5 * scale_k, 0, TAU, 32, Color(ROSE if pin_inst else CYAN, 0.92 * a), 2.0 * scale_k, true)
+			ci.draw_circle(pos, 5.2 * scale_k, Color(AMBER if is_here else (PAPER if pin_inst else CYAN), a), true, -1.0, true)
 		elif is_here:
 			var r_here := (11.0 + 4.0 * (0.5 + 0.5 * sin(_pulse * 2.8))) * scale_k
 			ci.draw_arc(pos, r_here, 0, TAU, 32, Color(AMBER, 0.55 * a), 1.6 * scale_k, true)
 			ci.draw_circle(pos, 4.6 * scale_k, Color(AMBER, a), true, -1.0, true)
+		elif not pin_inst:
+			ci.draw_arc(pos, (5.2 if is_hov else 4.2) * scale_k, 0, TAU, 24, Color(CYAN, (0.95 if is_hov else 0.72) * a), 1.6 * scale_k, true)
+			ci.draw_circle(pos, 2.0 * scale_k, Color(CYAN, 0.55 * a), true, -1.0, true)
 		else:
 			ci.draw_circle(pos, (4.8 if is_hov else 3.6) * scale_k, Color(ROSE if is_hov else PAPER, (0.95 if is_hov else 0.80) * a), true, -1.0, true)
 			ci.draw_arc(pos, (7.0 if is_hov else 5.5) * scale_k, 0, TAU, 24, Color(INK, 0.7 * a), 1.2, true)
@@ -569,28 +573,53 @@ func _draw_polaroid_card(ci: CanvasItem, rect: Rect2, menu: Node, fonts: Diction
 			var dl_lbl := ("Download (" + sz + ")") if sz != "" else "Download Map"
 			_draw_pill_btn(ci, Vector2(bx, btn_y), btn_h, dl_lbl, true, bold, a, k, hits, func() -> void:
 				menu.download_map(mode), CYAN)
+	else:
+		# 1) Drive / Resume
+		var drive_lbl := "Resume" if is_here else "Drive"
+		bx += _draw_pill_btn(ci, Vector2(bx, btn_y), btn_h, drive_lbl, true, bold, a, k, hits, func() -> void:
+			if in_overlay:
+				menu.close_map()
+				if not is_here:
+					menu.go()
+			else:
+				menu.go()) + 8.0 * k
+
+		# 2) Watch
+		bx += _draw_pill_btn(ci, Vector2(bx, btn_y), btn_h, "Watch", false, body, a, k, hits, func() -> void:
+			if in_overlay:
+				menu.close_map()
+			menu.go(true)) + 8.0 * k
+
+		# 3) Seamless Journey
+		if can_journey:
+			_draw_pill_btn(ci, Vector2(bx, btn_y), btn_h, "Journey", false, bold, a, k, hits, func() -> void:
+				menu.journey_to(mode), CYAN)
+
+	# Bottom-right Download All Maps dock (shown whenever any packs are missing or downloading)
+	_draw_download_all_dock(ci, card_r, menu, body, bold, a, k, hits)
+
+func _draw_download_all_dock(ci: CanvasItem, card_r: Rect2, menu: Node, body: Font, bold: Font, a: float, k: float, hits: Array) -> void:
+	var missing := MapStore.missing_packs()
+	var dl_any := MapStore.is_downloading()
+	if missing.is_empty() and not dl_any:
 		return
-
-	# 1) Drive / Resume
-	var drive_lbl := "Resume" if is_here else "Drive"
-	bx += _draw_pill_btn(ci, Vector2(bx, btn_y), btn_h, drive_lbl, true, bold, a, k, hits, func() -> void:
-		if in_overlay:
-			menu.close_map()
-			if not is_here:
-				menu.go()
-		else:
-			menu.go()) + 8.0 * k
-
-	# 2) Watch
-	bx += _draw_pill_btn(ci, Vector2(bx, btn_y), btn_h, "Watch", false, body, a, k, hits, func() -> void:
-		if in_overlay:
-			menu.close_map()
-		menu.go(true)) + 8.0 * k
-
-	# 3) Seamless Journey
-	if can_journey:
-		_draw_pill_btn(ci, Vector2(bx, btn_y), btn_h, "Journey", false, bold, a, k, hits, func() -> void:
-			menu.journey_to(mode), CYAN)
+	var dock_h := (62.0 if dl_any else 46.0) * k
+	var dock_r := Rect2(card_r.position.x, card_r.end.y + 12.0 * k, card_r.size.x, dock_h)
+	ci.draw_rect(dock_r, Color(INK, 0.90 * a))
+	ci.draw_rect(dock_r, Color(CYAN, 0.45 * a), false, 1.2)
+	if dl_any:
+		var prog := MapStore.download_progress()
+		var bar_w := dock_r.size.x - 108.0 * k
+		var bx := dock_r.position.x + 14.0 * k
+		ci.draw_string(body, Vector2(bx, dock_r.position.y + 22.0 * k), MapStore.download_status(), HORIZONTAL_ALIGNMENT_LEFT, int(bar_w), maxi(11, int(12.0 * k)), Color(CYAN, 0.95 * a))
+		ci.draw_rect(Rect2(bx, dock_r.position.y + 34.0 * k, bar_w, 6.0 * k), Color(PAPER, 0.16 * a))
+		ci.draw_rect(Rect2(bx, dock_r.position.y + 34.0 * k, bar_w * prog, 6.0 * k), Color(CYAN, 0.92 * a))
+		_draw_pill_btn(ci, Vector2(dock_r.end.x - 86.0 * k, dock_r.position.y + 16.0 * k), 28.0 * k, "Cancel", false, bold, a, k, hits, menu.cancel_map_download, ROSE)
+	else:
+		var sz := MapStore.format_size(MapStore.missing_size_mb())
+		var lbl := "Download All Maps (%d · %s)" % [missing.size(), sz]
+		ci.draw_string(bold, Vector2(dock_r.position.x + 16.0 * k, dock_r.position.y + 28.0 * k), lbl, HORIZONTAL_ALIGNMENT_LEFT, int(dock_r.size.x - 32.0 * k), maxi(12, int(13.5 * k)), Color(CYAN, 0.96 * a))
+		hits.append([dock_r, menu.download_all_maps, ""])
 
 func _draw_pill_btn(ci: CanvasItem, pos: Vector2, h: float, label: String, primary: bool, font: Font, a: float, k: float, hits: Array, on_click: Callable, accent := ROSE) -> float:
 	var fs := maxi(12, int(13.5 * k))

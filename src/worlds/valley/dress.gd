@@ -113,9 +113,9 @@ func _scan(x: float, z: float, v: Vector3) -> void:
 				_mark(int(c[0]), int(c[1]), false)
 				world._lamps.erase("v" + key.substr(1))
 		elif k == "t" and live[key].has_meta("car_bodies"):
-			var layer := 1 if d <= CAR_SOLID_RADIUS else 0
+			var active := d <= CAR_SOLID_RADIUS
 			for b: StaticBody3D in live[key].get_meta("car_bodies"):
-				b.collision_layer = layer
+				ParkedCars.set_solid(b, active)
 	_levels()
 
 ## Tells the far terrain where real tiles stand.
@@ -148,9 +148,9 @@ func _attach(key: String, node: Node3D) -> void:
 		if node.has_meta("lamps"):
 			world._lamps["v" + key.substr(1)] = node.get_meta("lamps")
 		if node.has_meta("car_bodies"):
-			var layer := 1 if _dist(_at.x, _at.y, int(c[0]), int(c[1]), TILE) <= CAR_SOLID_RADIUS else 0
+			var active := _dist(_at.x, _at.y, int(c[0]), int(c[1]), TILE) <= CAR_SOLID_RADIUS
 			for b: StaticBody3D in node.get_meta("car_bodies"):
-				b.collision_layer = layer
+				ParkedCars.set_solid(b, active)
 
 ## One level of detail per place.
 func _levels() -> void:

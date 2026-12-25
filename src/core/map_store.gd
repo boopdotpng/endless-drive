@@ -60,6 +60,11 @@ static var _manifest: Dictionary = {}
 static var _manifest_loaded := false
 static var _installed_cache: Dictionary = {}
 static var _active_job: _DownloadJob = null
+static var _queue: Array[String] = []
+static var _queue_total := 0
+static var _queue_done := 0
+static var _queue_host: Node = null
+static var _queue_cb: Callable = Callable()
 
 
 static func pack_for(mode: String) -> String:
@@ -178,27 +183,138 @@ static func is_downloading(mode := "") -> bool:
 		return false
 	if mode == "":
 		return true
-	return _active_job.pack_id == pack_for(mode)
+	var pid := pack_for(mode)
+	return _active_job.pack_id == pid or pid in _queue
+
+
+static func is_downloading_all() -> bool:
+	return _queue_total > 1 and is_downloading()
+
+
+static func missing_packs() -> Array[String]:
+	var m := load_manifest()
+	var packs: Dictionary = m.get("packs", {})
+	var out: Array[String] = []
+	for pid: String in packs.keys():
+		if not is_pack_installed(pid):
+			out.append(pid)
+	out.sort_custom(func(a: String, b: String) -> bool:
+		return float(packs[a].get("size_mb", 0.0)) < float(packs[b].get("size_mb", 0.0)))
+	return out
+
+
+static func is_pack_installed(pack_id: String) -> bool:
+	if pack_id == "":
+		return true
+	if _installed_cache.has(pack_id):
+		return bool(_installed_cache[pack_id])
+	var sentinel: String = str(PACK_SENTINEL.get(pack_id, pack_id + "/tiles.bin"))
+	var found := false
+	for root: String in _search_roots():
+		if FileAccess.file_exists(root.path_join(sentinel)):
+			found = true
+			break
+	_installed_cache[pack_id] = found
+	return found
+
+
+static func missing_size_mb() -> float:
+	var m := load_manifest()
+	var packs: Dictionary = m.get("packs", {})
+	var tot := 0.0
+	for pid: String in missing_packs():
+		tot += float(packs[pid].get("size_mb", 0.0))
+	return tot
+
+
+static func installed_mode_count(modes: Array) -> int:
+	var n := 0
+	for m: Variant in modes:
+		if is_installed(str(m)):
+			n += 1
+	return n
 
 
 static func download_progress() -> float:
 	if _active_job == null or not is_instance_valid(_active_job):
 		return 0.0
+	if _queue_total > 1:
+		return clampf((float(_queue_done) + _active_job.progress) / float(_queue_total), 0.0, 1.0)
 	return _active_job.progress
 
 
 static func download_status() -> String:
 	if _active_job == null or not is_instance_valid(_active_job):
 		return ""
+	if _queue_total > 1:
+		return "(%d/%d) %s" % [_queue_done + 1, _queue_total, _active_job.status]
 	return _active_job.status
 
 
 static func format_size(size_mb: float) -> String:
 	if size_mb <= 0.1:
 		return ""
+	if size_mb >= 1024.0:
+		return "%.1f GB" % (size_mb / 1024.0)
 	if size_mb >= 100.0:
 		return "%d MB" % roundi(size_mb)
 	return "%.0f MB" % maxf(1.0, size_mb)
+
+
+static func cancel_download() -> void:
+	_queue.clear()
+	_queue_total = 0
+	_queue_done = 0
+	_queue_host = null
+	_queue_cb = Callable()
+	if _active_job != null and is_instance_valid(_active_job):
+		_active_job.cancel()
+		_active_job = null
+
+
+## Downloads every uninstalled map pack sequentially in-game (smallest first).
+static func start_download_all(host: Node, on_done: Callable = Callable()) -> bool:
+	if is_downloading():
+		return false
+	var list := missing_packs()
+	if list.is_empty():
+		if on_done.is_valid():
+			on_done.call("", true, "All maps are already installed")
+		return false
+	_queue = list.duplicate()
+	_queue_total = _queue.size()
+	_queue_done = 0
+	_queue_host = host
+	_queue_cb = on_done
+	return _pump_queue()
+
+
+static func _pump_queue() -> bool:
+	if _queue.is_empty() or _queue_host == null or not is_instance_valid(_queue_host):
+		var done_cb := _queue_cb
+		var count := _queue_done
+		_queue.clear()
+		_queue_total = 0
+		_queue_done = 0
+		_queue_host = null
+		_queue_cb = Callable()
+		if done_cb.is_valid():
+			done_cb.call("", true, "Installed %d map pack%s" % [count, "" if count == 1 else "s"])
+		return false
+	var next_pack: String = _queue.pop_front()
+	return _start_pack_download(_queue_host, next_pack, func(pid: String, ok: bool, msg: String) -> void:
+		if not ok:
+			var cb := _queue_cb
+			_queue.clear()
+			_queue_total = 0
+			_queue_done = 0
+			_queue_host = null
+			_queue_cb = Callable()
+			if cb.is_valid():
+				cb.call(pid, false, msg)
+			return
+		_queue_done += 1
+		_pump_queue())
 
 
 ## Begins an async download + SHA-256 verify + background ZIP extraction into user://data/.
@@ -210,12 +326,22 @@ static func start_download(host: Node, mode: String, on_done: Callable = Callabl
 		return false
 	if is_downloading():
 		return false
-	var info := pack_info(mode)
-	var pack_id: String = str(info.get("id", pack_for(mode)))
+	_queue.clear()
+	_queue_total = 1
+	_queue_done = 0
+	return _start_pack_download(host, pack_for(mode), func(pid: String, ok: bool, msg: String) -> void:
+		_queue_total = 0
+		_queue_done = 0
+		if on_done.is_valid():
+			on_done.call(pid, ok, msg))
+
+
+static func _start_pack_download(host: Node, pack_id: String, on_done: Callable = Callable()) -> bool:
+	var info := pack_info(pack_id)
 	var url: String = str(info.get("url", ""))
 	if url == "" or url.contains("OWNER/"):
 		if on_done.is_valid():
-			on_done.call(pack_id, false, "Configure base_url in data_manifest.json or run tools/fetch_maps.py")
+			on_done.call(pack_id, false, "Configure base_url in data_manifest.json")
 		return false
 	var job := _DownloadJob.new()
 	job.pack_id = pack_id
@@ -225,7 +351,6 @@ static func start_download(host: Node, mode: String, on_done: Callable = Callabl
 	job.on_done = on_done
 	host.add_child(job)
 	_active_job = job
-	job.begin()
 	return true
 
 
@@ -244,6 +369,9 @@ class _DownloadJob extends Node:
 	var _extract_ok := false
 	var _extract_err := ""
 
+	func _ready() -> void:
+		begin()
+
 	func begin() -> void:
 		DirAccess.make_dir_recursive_absolute(USER_DATA_ROOT)
 		_tmp_zip = USER_DATA_ROOT.path_join("_tmp_%s.zip" % pack_id)
@@ -251,12 +379,24 @@ class _DownloadJob extends Node:
 			DirAccess.remove_absolute(_tmp_zip)
 		_http = HTTPRequest.new()
 		_http.download_file = _tmp_zip
+		_http.download_chunk_size = 262144
+		_http.max_redirects = 8
 		_http.use_threads = true
 		_http.request_completed.connect(_on_http_done)
 		add_child(_http)
 		var err := _http.request(url)
 		if err != OK:
 			_finish(false, "Download request failed (%d)" % err)
+
+	func cancel() -> void:
+		if _http != null:
+			_http.cancel_request()
+		if _extract_task >= 0:
+			WorkerThreadPool.wait_for_task_completion(_extract_task)
+			_extract_task = -1
+		if _tmp_zip != "" and FileAccess.file_exists(_tmp_zip):
+			DirAccess.remove_absolute(_tmp_zip)
+		queue_free()
 
 	func _process(_dt: float) -> void:
 		if _http != null and _extract_task < 0:

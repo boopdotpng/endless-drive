@@ -22,21 +22,27 @@ No scores, no timers, no unlocks, no engine noise — just 12 classic and modern
 
 The 19 real-world map packs (San Francisco, Tokyo, Manhattan, London, Paris, Miami & South Beach, Dubai, Hong Kong, Rio de Janeiro, Cape Town, Sydney, Las Vegas, French Riviera, Swiss Alps, Pacific Coast Highway, Overseas Highway, Blue Ridge Parkway, The Valley, and Uptown Charlotte — 1.93 GB total) are hosted on **GitHub Releases** (`maps-v1`).
 
-Install them **in-game** by picking any city on the **World Atlas** and clicking **Download**, or via CLI (zero external dependencies, pure Python 3):
+**In-game (recommended):**
+1. Open **Choose a Place** (World Atlas) from the Main Menu.
+2. Click any city pin and hit **Download** — or click **Download All Maps** at the bottom-right (also available under **Mood & Settings → Maps**).
+3. Maps stream, verify SHA-256, and extract automatically into Godot's user data folder with no restart needed.
+
+<details>
+<summary>Optional CLI downloader (Python 3, zero external dependencies)</summary>
 
 ```bash
 # See all 19 packs and their sizes
 python3 tools/fetch_maps.py --list
 
-# Download specific drives
+# Download specific drives or a region
 python3 tools/fetch_maps.py tokyo sf miami
-
-# Download a region (americas, europe, africa, middle_east, asia_pacific)
 python3 tools/fetch_maps.py --region europe
 
 # Download every real-world map pack
 python3 tools/fetch_maps.py --all
 ```
+
+</details>
 
 ## Controls
 

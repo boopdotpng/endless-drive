@@ -382,7 +382,7 @@ func _process(dt: float) -> void:
 			break
 	if not _scene_ready:
 		is_scene_ready()
-	var max_jobs := 5 if _scene_ready else 8
+	var max_jobs := 3 if _scene_ready else 5
 	while _busy.size() < max_jobs and not _queue.is_empty():
 		_start(_queue.pop_front()[1])
 	_lights_step(dt, p)

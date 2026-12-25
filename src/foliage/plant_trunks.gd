@@ -65,6 +65,8 @@ func _exit_tree() -> void:
 		node = null
 
 func _forget() -> void:
+	for t: Node3D in solid.keys():
+		_drop(t)
 	_grid.clear()
 	_todo.clear()
 	_lane_at = Vector3(INF, INF, INF)

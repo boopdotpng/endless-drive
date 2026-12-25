@@ -11,7 +11,7 @@ const TREE_VIEW := 2900.0
 const SOLID := 52.0               ## Terrain collision radius around the car.
 const GRASS := 70.0
 const GRASS_COUNT := 1300         ## Clumps tried per 32 m piece.
-const JOBS := 9
+const JOBS := 4
 const BUDGET_US := 1300           ## Main-thread attach time per frame.
 
 var folder := ""

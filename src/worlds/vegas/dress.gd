@@ -91,9 +91,9 @@ func _scan(m: Vector2) -> void:
 			_live.erase(key)
 			_car_bodies.erase(key)
 		elif _car_bodies.has(key):
-			var layer := 1 if d <= CAR_SOLID_RADIUS + 180.0 else 0
+			var active := d <= CAR_SOLID_RADIUS + 180.0
 			for b: StaticBody3D in _car_bodies[key]:
-				b.collision_layer = layer
+				ParkedCars.set_solid(b, active)
 
 func _build(key: String) -> void:
 	var data := pack.read(key)
@@ -154,7 +154,7 @@ func _add(key: String, node: Node3D, mesh: Mesh, buf: PackedFloat32Array, at: Ve
 		if body:
 			var c := key.substr(1).split(",")
 			var d := Vector2(int(c[0]) * 256.0 + 128.0, int(c[1]) * 256.0 + 128.0).distance_to(_at)
-			body.collision_layer = 1 if d <= CAR_SOLID_RADIUS + 180.0 else 0
+			ParkedCars.set_solid(body, d <= CAR_SOLID_RADIUS + 180.0)
 			if not _car_bodies.has(key):
 				_car_bodies[key] = []
 			_car_bodies[key].append(body)

@@ -143,9 +143,9 @@ func _scan(x: float, z: float) -> void:
 	for key: String in _live:
 		if key[0] == "d" and _live[key].has_meta("car_bodies"):
 			var c := key.substr(1).split(",")
-			var layer := 1 if _rect_dist(x, z, int(c[0]), int(c[1]), 256.0) <= PARKED_SOLID_RADIUS else 0
+			var active := _rect_dist(x, z, int(c[0]), int(c[1]), 256.0) <= PARKED_SOLID_RADIUS
 			for b: StaticBody3D in _live[key].get_meta("car_bodies"):
-				b.collision_layer = layer
+				ParkedCars.set_solid(b, active)
 
 ## Worker thread: every baked surface by name, whatever the tile holds.
 func _build(key: String) -> void:
@@ -254,9 +254,9 @@ func _attach(key: String, data: Dictionary) -> void:
 		super(key, data)
 		if key[0] == "d" and _live.has(key) and _live[key].has_meta("car_bodies"):
 			var c := key.substr(1).split(",")
-			var layer := 1 if _rect_dist(_scan_at.x, _scan_at.y, int(c[0]), int(c[1]), 256.0) <= PARKED_SOLID_RADIUS else 0
+			var active := _rect_dist(_scan_at.x, _scan_at.y, int(c[0]), int(c[1]), 256.0) <= PARKED_SOLID_RADIUS
 			for b: StaticBody3D in _live[key].get_meta("car_bodies"):
-				b.collision_layer = layer
+				ParkedCars.set_solid(b, active)
 		return
 	var node := _node(data)
 	var c := key.substr(1).split(",")

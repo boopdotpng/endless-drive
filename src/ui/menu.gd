@@ -147,7 +147,14 @@ func current_place_title() -> String:
 func title_item_sub(id: String) -> String:
 	match id:
 		"drive": return current_place_title()
-		"places": return "World Atlas  ·  %d drives" % places.size()
+		"places":
+			var missing := MapStore.missing_packs().size()
+			if MapStore.is_downloading():
+				return MapStore.download_status()
+			if missing > 0:
+				var have := places.size() - missing
+				return "World Atlas  ·  %d/%d installed" % [maxi(have, 0), places.size()]
+			return "World Atlas  ·  %d drives" % places.size()
 		"garage": return Game.car.spec.title if Game.car and Game.car.spec else "12 cars"
 		"watch": return "Autopilot  ·  Cinema"
 		"mood": return "Time, weather, film & graphics"
@@ -361,6 +368,25 @@ func download_map(mode: String) -> void:
 	MapStore.start_download(self, mode, func(_pack_id: String, _ok: bool, msg: String) -> void:
 		toast(msg)
 		_view.queue_redraw())
+	_view.queue_redraw()
+
+func download_all_maps() -> void:
+	if MapStore.is_downloading():
+		MapStore.cancel_download()
+		toast("Map download cancelled")
+		_view.queue_redraw()
+		return
+	if MapStore.missing_packs().is_empty():
+		toast("All maps are already installed")
+		return
+	MapStore.start_download_all(self, func(_pack_id: String, _ok: bool, msg: String) -> void:
+		toast(msg)
+		_view.queue_redraw())
+	_view.queue_redraw()
+
+func cancel_map_download() -> void:
+	MapStore.cancel_download()
+	toast("Map download cancelled")
 	_view.queue_redraw()
 
 func go(watch := false) -> void:
@@ -908,6 +934,18 @@ func _rows() -> void:
 	_dial(2, "Crash rumble", 0, 1, 0.1, func() -> float: return cfg.get_value("input", "rumble", 1.0), func(v: float) -> void:
 		cfg.set_value("input", "rumble", v)
 		_set_on("rumble", "strength", v), percent)
+	rows[2].append({
+		"label": "Maps",
+		"text": func() -> String:
+			if MapStore.is_downloading():
+				return MapStore.download_status() + "  (Cancel)"
+			var miss := MapStore.missing_packs()
+			if miss.is_empty():
+				return "All %d places installed" % places.size()
+			return "Download all (%d · %s)" % [miss.size(), MapStore.format_size(MapStore.missing_size_mb())],
+		"step": func(_d: int) -> void: pass,
+		"run": download_all_maps,
+	})
 	rows[2].append({
 		"label": "Main Menu",
 		"text": func() -> String: return "Return to title screen",

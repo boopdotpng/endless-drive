@@ -111,6 +111,20 @@ static func append_colliders(body: StaticBody3D, items: Array, default_kind: Str
 		cs.transform = xf * Transform3D(Basis.IDENTITY, Vector3(0.0, sz.y * 0.5, 0.0))
 		body.add_child(cs)
 
+## Toggles a parked-car StaticBody3D in/out of Jolt's physics space so distant tiles
+## never bloat the broadphase or trigger physics job storms.
+static func set_solid(body: StaticBody3D, active: bool) -> void:
+	if not is_instance_valid(body):
+		return
+	body.collision_layer = 1 if active else 0
+	if not body.is_inside_tree():
+		return
+	var rid := body.get_rid()
+	if not rid.is_valid():
+		return
+	var w3d := body.get_world_3d()
+	PhysicsServer3D.body_set_space(rid, w3d.space if (active and w3d != null) else RID())
+
 ## Create and attach one lightweight layer-1 StaticBody3D holding BoxShape3D colliders for parked cars.
 static func add_colliders(parent: Node3D, items: Array, default_kind: String = "sedan") -> StaticBody3D:
 	if items.is_empty():
