@@ -6,13 +6,21 @@ No scores, no timers, no unlocks, no engine noise — just 12 classic and modern
 
 ## Quick Start
 
+### macOS App (Recommended — No Godot Needed)
+
+1. Download **`EndlessDrive-macOS.zip`** from the **[v1.0.0 Release](https://github.com/boopdotpng/endless-drive/releases/tag/v1.0.0)** (universal Apple Silicon + Intel `-O3` release build).
+2. Unzip and launch **`Endless Drive.app`** (if macOS Gatekeeper warns on an ad-hoc signed app, right-click → **Open** or run `xattr -dr com.apple.quarantine "Endless Drive.app"`).
+3. Drive **Night Highway** and **Neon Downtown** immediately, or download any of the 19 real-world cities/routes directly inside the **World Atlas**.
+
+### From Source (Godot 4.8+)
+
 1. Install **[Godot 4.8+](https://godotengine.org/download/)**
 2. Clone this repository:
    ```bash
    git clone https://github.com/boopdotpng/endless-drive.git
    cd endless-drive
    ```
-3. Launch immediately (procedural **Night Highway** and **Neon Downtown** work out of the box):
+3. Launch immediately:
    ```bash
    # macOS
    /Applications/Godot.app/Contents/MacOS/Godot --path .

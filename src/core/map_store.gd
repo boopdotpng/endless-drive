@@ -76,10 +76,11 @@ static func _search_roots() -> Array[String]:
 	var exe_dir := OS.get_executable_path().get_base_dir()
 	if exe_dir != "":
 		roots.append(exe_dir.path_join("data"))
-		# macOS .app bundle: check sibling folder next to EndlessDrive.app too.
+		# macOS .app bundle: check sibling data/ next to Endless Drive.app (and parent folder for dist/).
 		if exe_dir.ends_with(".app/Contents/MacOS"):
-			var beside_app := exe_dir.get_base_dir().get_base_dir().get_base_dir().path_join("data")
-			roots.append(beside_app)
+			var app_parent := exe_dir.get_base_dir().get_base_dir().get_base_dir()
+			roots.append(app_parent.path_join("data"))
+			roots.append(app_parent.get_base_dir().path_join("data"))
 	return roots
 
 
