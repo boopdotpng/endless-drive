@@ -1,0 +1,5 @@
+[configuration]
+entry_symbol = "pad_triggers_init"
+compatibility_minimum = "4.4"
+[libraries]
+macos = "res://native/pad_triggers.dylib"

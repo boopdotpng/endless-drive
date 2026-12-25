@@ -1,0 +1,56 @@
+{
+  "id": "pch",
+  "title": "Highway 1, Big Sur",
+  "osm": "raw/pch.json",
+  "start": [36.5330, -121.9135],
+  "end": [35.6436, -121.1688],
+  "origin": [36.3790, -121.9025],
+  "sea": true,
+  "lushness": 0.46,
+  "zoom_near": 14,
+  "zoom_far": 12,
+  "lane_width": 3.6,
+  "edge": 0.75,
+  "shoulder": 1.0,
+  "bank_speed": 24.0,
+  "plan_stiffness": 600,
+  "max_grade": 0.085,
+  "biome": {
+    "grass": [0.27, 0.215, 0.09], "scrub": [0.085, 0.095, 0.045], "forest": [0.045, 0.055, 0.028],
+    "rock": [0.225, 0.18, 0.135], "soil": [0.22, 0.165, 0.11], "sand": [0.42, 0.36, 0.27]
+  },
+  "species": {
+    "conifer":   {"per_ha": 95, "slope": [0.0, 1.1], "elev": [15, 1100], "wet": [0.55, 0.80]},
+    "cypress":   {"per_ha": 2.6, "slope": [0.0, 0.7], "elev": [8, 130], "wet": [0.0, 0.0], "coast": 500},
+    "broadleaf": {"per_ha": 16, "slope": [0.0, 0.9], "elev": [20, 900], "wet": [0.40, 0.62]},
+    "shrub":     {"per_ha": 210, "slope": [0.0, 1.5], "elev": [4, 1200], "wet": [0.0, 0.2]},
+    "rock":      {"per_ha": 9, "slope": [0.55, 9.0], "elev": [-3, 1500], "wet": [0.0, 0.0]}
+  },
+  "bridges": [
+    {"at": [36.3715, -121.9020], "name": "Bixby Creek Bridge", "style": "arch", "arch_span": 100, "rise": 36, "buttress": true},
+    {"at": [36.3785, -121.9027], "name": "Rocky Creek Bridge", "style": "arch", "arch_span": 73, "rise": 24, "buttress": true},
+    {"at": [36.4168, -121.9140], "name": "Garrapata Creek Bridge", "style": "arch", "arch_span": 46, "rise": 17},
+    {"at": [36.4353, -121.9188], "name": "Granite Canyon Bridge", "style": "arch", "arch_span": 40, "rise": 14},
+    {"at": [36.4813, -121.9372], "name": "Malpaso Creek Bridge", "style": "arch", "arch_span": 60, "rise": 22},
+    {"at": [36.0698, -121.5991], "name": "Big Creek Bridge", "style": "arch", "arch_span": 54, "rise": 16},
+    {"at": [36.2389, -121.7742], "name": "Pfeiffer Canyon Bridge", "style": "girder"}
+  ],
+  "places": {
+    "carmel": [36.5270, -121.9245], "lobos": [36.5170, -121.9395], "garrapata": [36.4180, -121.9143],
+    "bixby": [36.3754, -121.9017], "sur": [36.3060, -121.8850], "bigsur": [36.2700, -121.8075],
+    "mcway": [36.1585, -121.6710], "bigcreek": [36.0720, -121.6000], "lucia": [36.0210, -121.5495],
+    "gorda": [35.8770, -121.4530], "ragged": [35.7830, -121.3300], "piedras": [35.6650, -121.2600]
+  },
+  "spawn": "bixby",
+  "signs": [
+    {"at": [36.3747, -121.9014], "text": "VISTA POINT", "sub": "BIXBY CREEK  1932", "color": "ff3d8b", "pullout": 60},
+    {"at": [36.5100, -121.9400], "text": "BIG SUR", "sub": "NEXT 72 MILES", "color": "2fe6ff", "pullout": 0},
+    {"at": [36.2705, -121.8078], "text": "RIVER LODGE", "sub": "VACANCY", "color": "ff7a2f", "pullout": 60, "lamps": 12},
+    {"at": [36.2480, -121.7830], "text": "REDWOOD CAFE", "sub": "OPEN LATE", "color": "4dff9d", "pullout": 50, "lamps": 8},
+    {"at": [36.2215, -121.7590], "text": "CLIFF HOUSE", "sub": "COCKTAILS", "color": "b55cff", "pullout": 50, "lamps": 6},
+    {"at": [36.0212, -121.5497], "text": "LUCIA", "sub": "GAS  FOOD  STARS", "color": "ffb52f", "pullout": 60, "lamps": 8},
+    {"at": [35.8775, -121.4533], "text": "GORDA SPRINGS", "sub": "LAST GAS 40 MILES", "color": "2fe6ff", "pullout": 60, "lamps": 8},
+    {"at": [35.7818, -121.3295], "text": "RAGGED POINT", "sub": "MOTEL  VACANCY", "color": "ff3d8b", "pullout": 60, "lamps": 8},
+    {"at": [35.6650, -121.2590], "text": "SEAL BEACH", "sub": "VISTA", "color": "7fd4ff", "pullout": 60, "lamps": 4}
+  ]
+}

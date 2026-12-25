@@ -1,0 +1,12 @@
+.godot/
+tools/.venv/
+tools/mapdata/raw/
+dist/
+shots/
+.DS_Store
+__pycache__/
+*.pyc
+*.new
+# Map packs are hosted on GitHub Releases (fetch with: python3 tools/fetch_maps.py --all)
+data/*
+!data/controls/

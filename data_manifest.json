@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "tag": "maps-v1",
+  "base_url": "https://github.com/boopdotpng/endless-drive/releases/download/maps-v1",
+  "notes": "Procedural worlds (highway, city) and road signs (data/controls) ship in Git. Real-world cities & routes are hosted on GitHub Releases.",
+  "packs": {
+    "sf": {
+      "title": "San Francisco",
+      "region": "americas",
+      "modes": [
+        "sf"
+      ],
+      "data_path": "data/sf",
+      "archive": "sf.zip",
+      "archive_bytes": 587675281,
+      "raw_bytes": 588134455,
+      "size_mb": 560.5,
+      "sha256": "852fe3bab06ffa1a45c32103ee13dfc57751ec44109085c774a5383a0e8c88bd"
+    },
+    "manhattan": {
+      "title": "Manhattan",
+      "region": "americas",
+      "modes": [
+        "manhattan"
+      ],
+      "data_path": "data/manhattan",
+      "archive": "manhattan.zip",
+      "archive_bytes": 150742538,
+      "raw_bytes": 151006510,
+      "size_mb": 143.8,
+      "sha256": "1c49830b1c4661ed59d45056873325ede5d07f40c09121f9ab5cf7cf917b1f12"
+    },
+    "miami": {
+      "title": "Miami & South Beach",
+      "region": "americas",
+      "modes": [
+        "miami",
+        "miami_city"
+      ],
+      "data_path": "data/miami",
+      "archive": "miami.zip",
+      "archive_bytes": 65212461,
+      "raw_bytes": 66639864,
+      "size_mb": 62.2,
+      "sha256": "6dd987dbe21aab9ebe78d2be0132f46a838c8385f7d0d5eb73b073d71426b7ab"
+    },
+    "vegas": {
+      "title": "Las Vegas",
+      "region": "americas",
+      "modes": [
+        "vegas"
+      ],
+      "data_path": "data/vegas",
+      "archive": "vegas.zip",
+      "archive_bytes": 115505048,
+      "raw_bytes": 115896834,
+      "size_mb": 110.2,
+      "sha256": "c547f83798a7136caedede3ddc20aa9f19846d7e30df87204cb5691775a1410a"
+    },
+    "valley": {
+      "title": "The Valley",
+      "region": "americas",
+      "modes": [
+        "valley"
+      ],
+      "data_path": "data/valley",
+      "archive": "valley.zip",
+      "archive_bytes": 115369218,
+      "raw_bytes": 115396954,
+      "size_mb": 110.0,
+      "sha256": "8422fa2b7a8679f041206093fa5cbbee36431de024605a6ab306eb548b7a9a1c"
+    },
+    "charlotte": {
+      "title": "Uptown Charlotte",
+      "region": "americas",
+      "modes": [
+        "charlotte"
+      ],
+      "data_path": "data/charlotte",
+      "archive": "charlotte.zip",
+      "archive_bytes": 39253943,
+      "raw_bytes": 39355377,
+      "size_mb": 37.4,
+      "sha256": "23813f6dfd92ddd3fc09e12f91fb944b65dcf1d018c88b378947fc740d797e27"
+    },
+    "pch": {
+      "title": "Pacific Coast Highway",
+      "region": "americas",
+      "modes": [
+        "pch"
+      ],
+      "data_path": "data/routes/pch",
+      "archive": "pch.zip",
+      "archive_bytes": 69241899,
+      "raw_bytes": 69465043,
+      "size_mb": 66.0,
+      "sha256": "4763e51d7c7435716bcdadbeb824c0f2032d0de85d4f3458bf7f7fbba13e32a3"
+    },
+    "keys": {
+      "title": "Overseas Highway (Florida Keys)",
+      "region": "americas",
+      "modes": [
+        "keys"
+      ],
+      "data_path": "data/routes/keys",
+      "archive": "keys.zip",
+      "archive_bytes": 47733916,
+      "raw_bytes": 48453056,
+      "size_mb": 45.5,
+      "sha256": "0d5967572d55859c98565fa651fdb473b3dd09e049a6a62cd225246f1585948e"
+    },
+    "blue_ridge": {
+      "title": "Blue Ridge Parkway",
+      "region": "americas",
+      "modes": [
+        "blue_ridge"
+      ],
+      "data_path": "data/routes/blue_ridge",
+      "archive": "blue_ridge.zip",
+      "archive_bytes": 223444690,
+      "raw_bytes": 224301779,
+      "size_mb": 213.1,
+      "sha256": "946952c89833c9a684e29963b8805f31d32d1cf84b4bd768c547ffc5e468b4cd"
+    },
+    "rio": {
+      "title": "Rio de Janeiro",
+      "region": "americas",
+      "modes": [
+        "rio"
+      ],
+      "data_path": "data/rio",
+      "archive": "rio.zip",
+      "archive_bytes": 54685844,
+      "raw_bytes": 54779890,
+      "size_mb": 52.2,
+      "sha256": "c6727fa6b27b78f3fc0cc4a7b86a0fd4cababb76b83f31d7e87dd3cbe937ed13"
+    },
+    "london": {
+      "title": "London",
+      "region": "europe",
+      "modes": [
+        "london"
+      ],
+      "data_path": "data/london",
+      "archive": "london.zip",
+      "archive_bytes": 60140249,
+      "raw_bytes": 60209823,
+      "size_mb": 57.4,
+      "sha256": "c9fb33d57e339721f50213c9368f2d313da102b6e1ce0fadf95e3dd2611b75ec"
+    },
+    "paris": {
+      "title": "Paris",
+      "region": "europe",
+      "modes": [
+        "paris"
+      ],
+      "data_path": "data/paris",
+      "archive": "paris.zip",
+      "archive_bytes": 38851303,
+      "raw_bytes": 38898555,
+      "size_mb": 37.1,
+      "sha256": "f768a12230a7acc6ba2bd15e332a80f12283d306d8983b3bb87058e2d41b4b5c"
+    },
+    "riviera": {
+      "title": "French Riviera",
+      "region": "europe",
+      "modes": [
+        "riviera"
+      ],
+      "data_path": "data/riviera",
+      "archive": "riviera.zip",
+      "archive_bytes": 63246343,
+      "raw_bytes": 63384591,
+      "size_mb": 60.3,
+      "sha256": "b0fa3e754f150069c20664d8070f74a09b9ccffc29c5bd2b3dd7846adf3f05b7"
+    },
+    "alps": {
+      "title": "Swiss Alps (Furka Pass)",
+      "region": "europe",
+      "modes": [
+        "alps"
+      ],
+      "data_path": "data/alps",
+      "archive": "alps.zip",
+      "archive_bytes": 9968712,
+      "raw_bytes": 10036156,
+      "size_mb": 9.5,
+      "sha256": "1f2e9b34d09e7ab7a4df9b6e995632ffbe6e92228667ac3aedd7dbcf2a9ff675"
+    },
+    "cape_town": {
+      "title": "Cape Town",
+      "region": "africa",
+      "modes": [
+        "cape_town"
+      ],
+      "data_path": "data/cape_town",
+      "archive": "cape_town.zip",
+      "archive_bytes": 68390915,
+      "raw_bytes": 68572534,
+      "size_mb": 65.2,
+      "sha256": "4bee2ae9c40269b8424212c4b5b03270399d34cf199e889773bef6da697b2334"
+    },
+    "dubai": {
+      "title": "Dubai",
+      "region": "middle_east",
+      "modes": [
+        "dubai"
+      ],
+      "data_path": "data/dubai",
+      "archive": "dubai.zip",
+      "archive_bytes": 58970315,
+      "raw_bytes": 59278414,
+      "size_mb": 56.2,
+      "sha256": "566c66c7dfda2cc90947d01a180116cad4e72635d02fad5dded364df59e6ccf2"
+    },
+    "tokyo": {
+      "title": "Tokyo",
+      "region": "asia_pacific",
+      "modes": [
+        "tokyo"
+      ],
+      "data_path": "data/tokyo",
+      "archive": "tokyo.zip",
+      "archive_bytes": 225917615,
+      "raw_bytes": 226374784,
+      "size_mb": 215.5,
+      "sha256": "fb5e8aad8d77eef58ecfe0ee9291ba22b7fa220fc43a0dde6370adc8a7103037"
+    },
+    "hong_kong": {
+      "title": "Hong Kong",
+      "region": "asia_pacific",
+      "modes": [
+        "hong_kong"
+      ],
+      "data_path": "data/hong_kong",
+      "archive": "hong_kong.zip",
+      "archive_bytes": 25337894,
+      "raw_bytes": 25372279,
+      "size_mb": 24.2,
+      "sha256": "8dcdfcf7f53887285dff063ac367fc94a58e0026f4852ee18faad5ace78ce438"
+    },
+    "sydney": {
+      "title": "Sydney",
+      "region": "asia_pacific",
+      "modes": [
+        "sydney"
+      ],
+      "data_path": "data/sydney",
+      "archive": "sydney.zip",
+      "archive_bytes": 56991156,
+      "raw_bytes": 57093880,
+      "size_mb": 54.4,
+      "sha256": "e001304e4ce5f966bfb4c0b6fe1484406ccf885fe5346219243aa3a268370109"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "keys", "title": "Overseas Highway, Florida Keys",
+  "origin": [24.86, -81.10], "sea": true,
+  "lane_width": 3.6, "edge": 1.8, "shoulder": 1.4, "bank_speed": 22.0,
+  "biome": {
+    "grass": [0.16, 0.17, 0.065], "scrub": [0.05, 0.085, 0.03], "forest": [0.03, 0.05, 0.02],
+    "rock": [0.42, 0.39, 0.32], "soil": [0.42, 0.38, 0.29], "sand": [0.62, 0.56, 0.43]
+  },
+  "species": {
+    "palm":      {"per_ha": 34,  "clear": 3.5},
+    "pine":      {"per_ha": 14,  "clear": 7.0},
+    "mangrove":  {"per_ha": 420, "clear": 5.0},
+    "broadleaf": {"per_ha": 75,  "clear": 7.0},
+    "shrub":     {"per_ha": 190, "clear": 2.6}
+  },
+  "places": {"start": 112.6, "jewfish": 108.6, "keylargo": 101.0, "islamorada": 82.6, "channel5": 72.0, "longkey": 65.9,
+    "marathon": 50.0, "sevenmile": 47.05, "hump": 44.6, "pigeon": 45.2, "bahia": 37.2, "niles": 26.9, "sugarloaf": 17.3,
+    "cays": 12.9, "keywest": 1.7, "duval": 0.55, "end": 0.12},
+  "spawn": "sevenmile",
+  "peaks": [
+    {"name": "Jewfish Creek", "from": 108.3, "to": 106.2, "top": 21.5, "half": 560},
+    {"name": "Channel Five Bridge", "from": 71.9, "to": 70.3, "top": 21.5, "half": 560},
+    {"name": "Seven Mile Bridge", "at": 43.80, "from": 47, "to": 39.5, "top": 22.0, "half": 580},
+    {"name": "Bahia Honda Bridge", "from": 36.6, "to": 35.0, "top": 10.5, "half": 700},
+    {"name": "Niles Channel Bridge", "from": 26.4, "to": 25.1, "top": 15.0, "half": 520}
+  ],
+  "towns": [
+    ["KEY LARGO", 106.0, 97.5, 0.75], ["TAVERNIER", 93.8, 90.9, 0.6], ["ISLAMORADA", 88.5, 79.8, 0.7], ["LAYTON", 68.6, 67.6, 0.55],
+    ["GRASSY KEY", 59.8, 57.0, 0.3], ["MARATHON", 54.5, 47.5, 0.85], ["BIG PINE KEY", 33.0, 29.8, 0.5], ["SUMMERLAND KEY", 25.2, 23.8, 0.5],
+    ["CUDJOE KEY", 23.2, 20.6, 0.3], ["SUGARLOAF KEY", 17.4, 15.6, 0.3], ["BIG COPPITT KEY", 11.2, 9.8, 0.55], ["STOCK ISLAND", 5.9, 4.3, 0.7]
+  ],
+  "business": {
+    "tiki": ["LOW TIDE TIKI", "THE SALTY GECKO", "KEY LIME LOUNGE", "BAREFOOT BAR", "CONCH & BULL", "SAILOR'S REST TIKI"],
+    "duval": ["ROOSTER & RYE", "THE GREEN PARROTFISH", "SLIPPERY PELICAN", "HALF SHELL HALL", "MOONSHINE MARGO'S", "CAFE MARIPOSA", "THE LAST RESORT", "CIGARS & SONGS"]
+  }
+}
